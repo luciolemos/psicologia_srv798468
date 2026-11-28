@@ -47,6 +47,27 @@ final class HomeRoutesTest extends TestCase
         self::assertMatchesRegularExpression('/name="csrf_token" value="[a-f0-9]{64}"/', $html);
     }
 
+    public function testHomeIsIndexableByDefault(): void
+    {
+        $app = TestAppFactory::create(['base_url' => '/medico']);
+
+        $response = $this->request($app, 'GET', '/medico/');
+
+        self::assertSame('', $response->getHeaderLine('X-Robots-Tag'));
+        self::assertStringContainsString('<meta name="robots" content="index, follow', (string) $response->getBody());
+    }
+
+    public function testHomeIsNoindexWhenConfiguredAsDemo(): void
+    {
+        $app = TestAppFactory::create(['base_url' => '/medico', 'noindex' => true]);
+
+        $response = $this->request($app, 'GET', '/medico/');
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('noindex, nofollow', $response->getHeaderLine('X-Robots-Tag'));
+        self::assertStringContainsString('<meta name="robots" content="noindex, nofollow">', (string) $response->getBody());
+    }
+
     public function testHomeRendersCorrectAssetPathsWhenBasePathIsEmpty(): void
     {
         $app = TestAppFactory::create([

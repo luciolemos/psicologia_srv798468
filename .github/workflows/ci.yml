@@ -13,7 +13,7 @@ concurrency:
 jobs:
   phpcs:
     name: phpcs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest virou 26.04, ainda sem suporte do Playwright
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -36,7 +36,7 @@ jobs:
 
   phpstan:
     name: phpstan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest virou 26.04, ainda sem suporte do Playwright
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -59,7 +59,7 @@ jobs:
 
   phpunit:
     name: phpunit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest virou 26.04, ainda sem suporte do Playwright
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -139,7 +139,7 @@ jobs:
 
   visual-tests:
     name: visual-tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest virou 26.04, ainda sem suporte do Playwright
     timeout-minutes: 25
     steps:
       - name: Checkout
